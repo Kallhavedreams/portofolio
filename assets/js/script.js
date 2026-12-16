@@ -80,7 +80,6 @@
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
-      // Ignore storage errors in restricted contexts
     }
   }
 
@@ -608,7 +607,6 @@
   }
 
   if (contactForm && senderNameInput && senderEmailInput && senderMessageInput) {
-    // Ensure clean state on initial page load without any premature error
     resetFormNotifications();
 
     FORM_FIELDS.forEach((field) => {
@@ -656,7 +654,6 @@
       const encodedSubject = encodeURIComponent(subject);
       const encodedMessage = encodeURIComponent(latestDraftText);
 
-      // Gmail: buka halaman penulisan email dengan isi otomatis
       if (mailtoDraftBtn) {
         mailtoDraftBtn.href =
           `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodedSubject}&body=${encodedMessage}`;
@@ -665,7 +662,6 @@
         mailtoDraftBtn.rel = "noopener noreferrer";
       }
 
-      // WhatsApp: isi pesan otomatis dari formulir
       const whatsappDraftBtn = document.getElementById("whatsapp-draft-btn");
 
       if (whatsappDraftBtn) {
